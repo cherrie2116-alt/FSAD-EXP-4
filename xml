@@ -1,0 +1,128 @@
+PART – A
+XML Configuration
+
+
+Student.java (POJO Class)
+package com.example.springcore; public class Student {
+private int studentId; private String name; private String course; private int year;
+
+// Constructor Injection
+public Student(int studentId, String name, String course, int year) { this.studentId = studentId;
+this.name = name; this.course = course;
+ 
+this.year = year;
+}
+
+// Setter Injection
+public void setCourse(String course) { this.course = course;
+}
+
+public void setYear(int year) { this.year = year;
+}
+
+public void display() { System.out.println("Student ID: " + studentId); System.out.println("Name: " + name); System.out.println("Course: " + course); System.out.println("Year: " + year);
+}
+}
+
+
+applicationContext.xml (Spring Configuration File)
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation=" http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+<!-- Constructor Injection -->
+<bean id="student" class="com.example.springcore.Student">
+<constructor-arg value="101"/>
+<constructor-arg value="Bhavani"/>
+<constructor-arg value="Computer Science"/>
+<constructor-arg value="3"/>
+</bean>
+
+</beans>
+
+
+Main Class (XML)
+package com.example.springcore;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+ 
+
+public class App {
+public static void main(String[] args) {
+
+ApplicationContext context =
+new ClassPathXmlApplicationContext("applicationContext.xml");
+
+Student student = (Student) context.getBean("student"); student.display();
+}
+}
+
+
+PART – B
+Annotation Configuration
+
+
+
+
+Student.java (With Annotations)
+package com.example.springcore;
+
+import org.springframework.beans.factory.annotation.Value; import org.springframework.stereotype.Component;
+
+@Component
+public class Student {
+
+private int studentId; private String name; private String course; private int year;
+
+// Constructor Injection public Student(
+@Value("102") int studentId, @Value("Anitha") String name,
+@Value("Information Technology") String course, @Value("2") int year) {
+
+this.studentId = studentId; this.name = name; this.course = course; this.year = year;
+}
+
+// Setter Injection
+ 
+@Value("Artificial Intelligence") public void setCourse(String course) {
+this.course = course;
+}
+
+@Value("4")
+public void setYear(int year) { this.year = year;
+}
+
+public void display() { System.out.println("Student ID: " + studentId); System.out.println("Name: " + name); System.out.println("Course: " + course); System.out.println("Year: " + year);
+}
+}
+
+
+
+
+Java Configuration Class
+package com.example.springcore;
+
+import org.springframework.context.annotation.ComponentScan; import org.springframework.context.annotation.Configuration;
+
+@Configuration
+@ComponentScan(basePackages = "com.example.springcore") public class AppConfig {
+}
+
+
+Main Class (Annotation Based)
+package com.example.springcore;
+
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext; public class MainApp {
+public static void main(String[] args) {
+
+ApplicationContext context =
+new AnnotationConfigApplicationContext(AppConfig.class); Student student = context.getBean(Student.class);
+ 
+student.display();
+}
+}
+
+
+
+
